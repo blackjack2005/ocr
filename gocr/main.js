@@ -23,7 +23,7 @@ async function doit(base, fns, idx, outf) {
         outf.write(`${m[1]},${m[2]},${fns[idx]},${dt.toLocaleDateString()},${dt.toLocaleTimeString()}\n`);
     } else {
         console.log(`[${idx+1}/${fns.length}] ${fns[idx]} weird`);
-        outf.write(`${fns[idx]} weird`);
+        outf.write(`${fns[idx]} weird\n`);
     }
 }
 
