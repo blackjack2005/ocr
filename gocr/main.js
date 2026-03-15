@@ -16,14 +16,14 @@ async function doit(base, fns, idx, outf) {
     //console.log('Text:');
     //text.forEach(text => console.log(text.description));
     let m = /(\d+)\D+(\d+)\D+新紀錄/m.exec(text[0].description);
+    let dt = buildDateTime(fns[idx]);
     if (m) {
         console.log(`[${idx+1}/${fns.length}] ${m[1]}, ${m[2]}, ${fns[idx]} done`);
-        let dt = buildDateTime(fns[idx]);
     //  const st = fs.statSync(base+fns[idx]);
         outf.write(`${m[1]},${m[2]},${fns[idx]},${dt.toLocaleDateString()},${dt.toLocaleTimeString()}\n`);
     } else {
         console.log(`[${idx+1}/${fns.length}] ${fns[idx]} weird`);
-        outf.write(`${fns[idx]} weird\n`);
+        outf.write(`${fns[idx]},${dt.toLocaleDateString()},${dt.toLocaleTimeString()} weird\n`);
     }
 }
 
